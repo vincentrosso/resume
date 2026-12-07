@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vincent Rosso — Cloud & Data Architect, CTO</title>
+<meta name="description" content="Vincent Rosso: CTO and cloud/data architect with 20+ years shipping production software. AWS migrations, data warehouses, TypeScript, Python, C#.">
+<meta property="og:title" content="Vincent Rosso — Cloud & Data Architect, CTO">
+<meta property="og:description" content="20+ years shipping production software: AWS migrations, national-scale data warehouses, and a startup exit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117; --panel:#131a24; --line:#243042; --ink:#e6edf3; --dim:#8b98a9;
+  --accent:#f5a524; --accent2:#4fd1c5; --mark:rgba(245,165,36,.28);
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#faf8f3;--panel:#ffffff;--line:#e3ddd0;--ink:#1a1f29;--dim:#5d6675;--accent:#b5650d;--accent2:#0f766e;--mark:rgba(181,101,13,.2)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* hero */
+header.hero{padding:72px 0 40px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+header.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 300px at 85% 10%, rgba(245,165,36,.12), transparent 70%),
+  radial-gradient(500px 260px at 10% 90%, rgba(79,209,197,.10), transparent 70%);pointer-events:none}
+.kicker{font:500 13px var(--mono);color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+h1{font:600 clamp(44px,7vw,76px)/1.02 var(--serif);margin:10px 0 14px;letter-spacing:-.02em}
+.tagline{font-size:20px;color:var(--dim);max-width:640px;margin:0 0 24px}
+.tagline b{color:var(--ink);font-weight:500}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:500 14px var(--sans);padding:9px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel);transition:border-color .15s,transform .15s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#111;border-color:var(--accent)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:36px 0 0}
+.stat{background:var(--panel);padding:18px 18px 16px}
+.stat .n{font:600 32px var(--serif);color:var(--accent)}
+.stat .l{font-size:13px;color:var(--dim);line-height:1.35}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* search bar */
+.searchbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0}
+.sb{display:flex;gap:10px;align-items:center}
+.sb input{flex:1;font:16px var(--mono);padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);outline:none}
+.sb input:focus{border-color:var(--accent)}
+.sb .count{font:13px var(--mono);color:var(--dim);white-space:nowrap;min-width:90px;text-align:right}
+.sb kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--dim)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick button{font:12px var(--mono);padding:4px 10px;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--dim);cursor:pointer}
+.quick button:hover,.quick button.on{color:var(--accent);border-color:var(--accent);border-style:solid}
+
+section{padding:48px 0 8px}
+h2{font:600 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 22px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* summary */
+.summary p{font:400 20px/1.55 var(--serif);margin:0 0 14px;max-width:820px}
+
+/* timeline */
+.job{position:relative;padding:0 0 30px 28px;border-left:2px solid var(--line);margin-left:6px}
+.job::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.job.current::before{background:var(--accent);box-shadow:0 0 0 5px rgba(245,165,36,.18)}
+.job .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.job h3{font:600 22px/1.25 var(--serif);margin:0}
+.job .when{font:13px var(--mono);color:var(--dim)}
+.job .org{color:var(--accent2);font-weight:500;margin:2px 0 10px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin:4px 0}
+.job li.hidden,.job.hidden,.proj.hidden,.chip.hidden{display:none}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.tag{font:11.5px var(--mono);padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--accent2) 12%,transparent);color:var(--accent2);cursor:pointer;border:none}
+.tag:hover{background:color-mix(in srgb,var(--accent2) 25%,transparent)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;transition:border-color .15s,transform .15s}
+.proj:hover{border-color:var(--accent);transform:translateY(-2px)}
+.proj h4{font:600 18px var(--serif);margin:0 0 2px}
+.proj .where{font:12px var(--mono);color:var(--dim);margin-bottom:8px}
+.proj p{margin:0;font-size:14.5px}
+
+/* skills */
+.skillgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px 28px}
+.skillgroups h5{font:600 14px var(--sans);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:13px var(--sans);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--accent2)}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+
+.edu li{margin:6px 0}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.empty{display:none;color:var(--dim);font-style:italic;padding:20px 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;color:var(--dim);font-size:14px}
+
+/* print = clean one-column resume */
+@media print{
+  :root{--bg:#fff;--panel:#fff;--ink:#000;--dim:#444;--accent:#000;--accent2:#000;--line:#ccc}
+  .searchbar,.contact .btn:not(.keep),.quick,footer .noprint,header.hero::before{display:none!important}
+  header.hero{padding:0 0 10px}
+  h1{font-size:30px;margin:0}
+  .tagline{font-size:13px;margin:0 0 6px}
+  .stats{display:none}
+  section{padding:12px 0 0}
+  body{font-size:10.5px;line-height:1.4}
+  @page{margin:12mm}
+  .summary p{font-size:12px}
+  .job{padding-bottom:10px;border:none;margin:0;padding-left:0}
+  .job::before{display:none}
+  .job h3{font-size:13px}
+  .tags,.projects{display:none}
+  .chip{border:none;padding:0 6px 0 0;font-size:11px}
+  .job li.hidden,.job.hidden,.chip.hidden,.proj.hidden{display:list-item!important}
+  .job.hidden{display:block!important}
+  .chip.hidden{display:inline!important}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Cloud &amp; Data Architect · CTO · Orange County, CA</div>
+    <h1>Vincent Rosso</h1>
+    <p class="tagline">Twenty-plus years of shipping production software, <b>from the code to the cloud bill</b>. I move platforms to AWS, build data warehouses that cover the whole country, and lead the teams that run them.</p>
+    <div class="contact">
+      <a class="btn primary keep" href="mailto:vincentrosso@gmail.com">vincentrosso@gmail.com</a>
+      <a class="btn keep" href="https://www.linkedin.com/in/vfrosso/" target="_blank" rel="noopener">linkedin.com/in/vfrosso</a>
+      <a class="btn" href="#" onclick="window.print();return false">Print / save as PDF</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">20+</div><div class="l">years building and running production software</div></div>
+      <div class="stat"><div class="n">3,000+</div><div class="l">U.S. counties in the NOVA property data warehouse</div></div>
+      <div class="stat"><div class="n">$7M</div><div class="l">exit: Nazca Solutions, acquired by First American</div></div>
+      <div class="stat"><div class="n">3 → 18</div><div class="l">engineers grown at Vanguard Data Solutions</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="searchbar">
+  <div class="wrap">
+    <div class="sb">
+      <input id="q" type="search" placeholder="Search the résumé: AWS, Terraform, Snowflake, team lead…" autocomplete="off" aria-label="Search">
+      <span class="count" id="count"><kbd>/</kbd> to search</span>
+    </div>
+    <div class="quick" id="quick">
+      <button>AWS</button><button>Terraform</button><button>Data warehouse</button><button>TypeScript</button><button>Python</button><button>C#</button><button>Migration</button><button>Leadership</button><button>AI</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section class="summary" id="summary">
+  <h2>Summary</h2>
+  <p>Hands-on technology leader who still writes code. I've co-founded and sold a company, run engineering as CTO and managing partner, and served as principal architect inside a Fortune 500.</p>
+  <p>Most recently, as CTO of NIT America, I planned and ran the move of an entire carrier-messaging platform from an on-premise data center to AWS, in Terraform, with rehearsed cut-overs.</p>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+
+  <div class="job current searchable">
+    <div class="head"><h3>Chief Technology Officer</h3><span class="when">Mar 2026 – Present</span></div>
+    <div class="org">NIT America, Inc. · Irvine, CA</div>
+    <ul>
+      <li>Lead technology across 16 services for a carrier business-messaging company, with U.S. and Korean engineering teams.</li>
+      <li>Architected the lift-and-shift of the full production platform from an on-premise data center (Korea, ap-northeast-2) to AWS us-west-2: 5 phases, 16–22 weeks, rollback checkpoints and rehearsed cut-overs, then decommissioned the IDC.</li>
+      <li>Re-platformed data and compute: MySQL to Aurora (DMS), Redis to ElastiCache, batch to AWS Batch, 5 message servers to ECS Fargate, all in Terraform.</li>
+      <li>Direct the TypeScript platform: NestJS API services, a Next.js customer portal and admin console, and a React Native mobile app.</li>
+      <li>Shipped an AI co-pilot on the Anthropic Claude API that drafts carrier campaign registrations.</li>
+      <li>Set up GitHub Actions CI gates with cross-service integration and load tests.</li>
+    </ul>
+    <div class="tags"><button class="tag">AWS</button><button class="tag">Terraform</button><button class="tag">Aurora</button><button class="tag">ECS Fargate</button><button class="tag">NestJS</button><button class="tag">Next.js</button><button class="tag">Claude API</button><button class="tag">GitHub Actions</button></div>
+  </div>
+
+  <div class="job searchable">
+    <div class="head"><h3>Principal Consultant, Cloud &amp; Software Architect</h3><span class="when">Feb 2018 – Mar 2026</span></div>
+    <div class="org">Data for America, Inc. (d4a.us) · Yorba Linda, CA</div>
+    <ul>
+      <li>Delivered multi-million-dollar software contracts as principal consultant and executive sponsor, including a $2M software license and support agreement.</li>
+      <li>Moved Lereta's tax-data ingestion to Azure SQL and tuned its queries.</li>
+      <li>Built a Snowflake and Airflow warehouse for Red Shed that cut processing time 95%.</li>
+      <li>Built a serverless platform for Transurban on API Gateway, Lambda and DynamoDB.</li>
+      <li>Designed a secure microservices architecture for a fintech client on AWS, Kubernetes and Terraform.</li>
+      <li>Built an enterprise middleware platform over REST (ASP.NET Web API, C#) with Elasticsearch-backed search.</li>
+      <li>Handed the Vanguard Work Portal stack (Python, Django, Postgres, AWS) to its new license holder; built web and mobile stacks for clients (Node.js, Ionic, Vue.js, MongoDB, GCP Cloud Functions).</li>
+    </ul>
+    <div class="tags"><button class="tag">Snowflake</button><button class="tag">Airflow</button><button class="tag">Azure SQL</button><button class="tag">Lambda</button><button class="tag">DynamoDB</button><button class="tag">Kubernetes</button><button class="tag">Elasticsearch</button><button class="tag">Node.js</button></div>
+  </div>
+
+  <div class="job searchable">
+    <div class="head"><h3>CTO &amp; Managing Partner</h3><span class="when">Oct 2012 – Jan 2018</span></div>
+    <div class="org">Vanguard Data Solutions · Yorba Linda, CA</div>
+    <ul>
+      <li>Owned architecture and engineering for a national property-data SaaS company; grew engineering from 3 to 18, with up to 25 across development, QA and operations.</li>
+      <li>Architected the Vanguard Work Portal for property-report generation (Python, Django, MySQL, PostgreSQL), used by both clients and production staff.</li>
+      <li>Built Vanguard Data Services, a property-data aggregation and normalization pipeline behind a REST interface, with Apache Spark for large-scale processing.</li>
+      <li>Designed a distributed Selenium scraping grid (10–25 concurrent nodes) feeding live county data into the pipeline.</li>
+      <li>Ran a 30+ service production estate; moved releases from monthly to biweekly.</li>
+    </ul>
+    <div class="tags"><button class="tag">Python</button><button class="tag">Django</button><button class="tag">PostgreSQL</button><button class="tag">Spark</button><button class="tag">Selenium</button><button class="tag">REST</button></div>
+  </div>
+
+  <div class="job searchable">
+    <div class="head"><h3>Senior Consultant</h3><span class="when">Feb 2016 – Oct 2016</span></div>
+    <div class="org">Neudesic · Irvine, CA</div>
+    <ul>
+      <li>Upgraded a retail portal for a large government client (ASP.NET, Web API, Bootstrap, jQuery).</li>
+      <li>Built a custom WCF application for the same client (C#, SQL Server, WCF).</li>
+    </ul>
+    <div class="tags"><button class="tag">ASP.NET</button><button class="tag">C#</button><button class="tag">SQL Server</button></div>
+  </div>
+
+  <div class="job searchable">
+    <div class="head"><h3>Director of Technology &amp; Principal Architect</h3><span class="when">Nov 2010 – Sep 2012</span></div>
+    <div class="org">First American DataTree · Santa Ana, CA</div>
+    <ul>
+      <li>Technical lead and project manager for NOVA, a non-title data warehouse of land records, tax, geospatial and foreclosure data for 3,000+ U.S. counties.</li>
+      <li>Architected its data delivery services, automated QA of incoming and outgoing data, and a batch system for high-volume jobs and analytics.</li>
+      <li>Led development of the Nazca eVTP title-plant production platform; managed 5 senior developers and set software and infrastructure design.</li>
+      <li>Relocated an ASP.NET application and 30+ supporting services from Minneapolis to First American's Santa Ana data center.</li>
+    </ul>
+    <div class="tags"><button class="tag">Data warehouse</button><button class="tag">ETL</button><button class="tag">.NET</button><button class="tag">SQL Server</button><button class="tag">Leadership</button></div>
+  </div>
+
+  <div class="job searchable">
+    <div class="head"><h3>Systems Architect</h3><span class="when">May 2008 – Nov 2010</span></div>
+    <div class="org">Nazca Solutions, LLC · Minneapolis, MN · acquired by First American ($7M)</div>
+    <ul>
+      <li>Lead developer of the Nazca Virtual Title Plant, a real-time property-report production system (ASP.NET, C#, SQL Server, SOA).</li>
+      <li>Re-architected county property portals for Scott and Hennepin counties, MN, including a full database and import rewrite; hit both performance and data-quality goals on time.</li>
+      <li>Designed XBank, a treasury management system for Old Republic Title / OREXCO, with its VP of Treasury (C#, SQL Server, TDD).</li>
+    </ul>
+    <div class="tags"><button class="tag">C#</button><button class="tag">SQL Server</button><button class="tag">SOA</button><button class="tag">Old Republic</button></div>
+  </div>
+
+  <div class="empty" id="empty">Nothing matches. Try a broader word, or press Esc.</div>
+</section>
+
+<section id="projects">
+  <h2>Selected projects</h2>
+  <div class="projects">
+    <div class="proj searchable"><h4>Korea → AWS migration</h4><div class="where">NIT America · 2026</div><p>Full production platform out of an on-prem IDC in ap-northeast-2 and into us-west-2: Aurora, ElastiCache, AWS Batch and ECS Fargate, all Terraform.</p></div>
+    <div class="proj searchable"><h4>NOVA data warehouse</h4><div class="where">First American DataTree</div><p>National property warehouse (land, tax, geo, foreclosure) for 3,000+ counties, with automated ETL and data QA. Kimball-style dimensional modeling.</p></div>
+    <div class="proj searchable"><h4>Red Shed warehouse</h4><div class="where">Data for America</div><p>Snowflake and Airflow warehouse that cut processing time by 95%.</p></div>
+    <div class="proj searchable"><h4>Vanguard Work Portal</h4><div class="where">Vanguard Data Solutions</div><p>Client- and production-facing SaaS for property reports: Python, Django, PostgreSQL, a REST data pipeline and a Selenium scraping grid.</p></div>
+    <div class="proj searchable"><h4>Transurban serverless</h4><div class="where">Data for America</div><p>Serverless platform on API Gateway, Lambda and DynamoDB.</p></div>
+    <div class="proj searchable"><h4>Campaign AI co-pilot</h4><div class="where">NIT America</div><p>Claude API assistant that drafts carrier campaign registrations for customers.</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills <span style="text-transform:none;letter-spacing:0;font-weight:400">· click one to search</span></h2>
+  <div class="skillgroups">
+    <div><h5>Cloud &amp; DevOps</h5><div class="chips"><button class="chip">AWS</button><button class="chip">Azure</button><button class="chip">GCP</button><button class="chip">Terraform</button><button class="chip">Docker</button><button class="chip">Kubernetes</button><button class="chip">ECS Fargate</button><button class="chip">Lambda</button><button class="chip">GitHub Actions</button></div></div>
+    <div><h5>Data</h5><div class="chips"><button class="chip">Snowflake</button><button class="chip">Airflow</button><button class="chip">Spark</button><button class="chip">Databricks</button><button class="chip">Kafka</button><button class="chip">Aurora</button><button class="chip">PostgreSQL</button><button class="chip">SQL Server</button><button class="chip">MySQL</button><button class="chip">Oracle</button><button class="chip">Elasticsearch</button><button class="chip">Dimensional modeling</button></div></div>
+    <div><h5>Languages</h5><div class="chips"><button class="chip">TypeScript</button><button class="chip">Node.js</button><button class="chip">React</button><button class="chip">Next.js</button><button class="chip">Python</button><button class="chip">C#</button><button class="chip">ASP.NET</button><button class="chip">Java</button></div></div>
+    <div><h5>Architecture</h5><div class="chips"><button class="chip">Microservices</button><button class="chip">Event-driven</button><button class="chip">REST</button><button class="chip">GraphQL</button><button class="chip">HA/DR</button><button class="chip">Migration</button></div></div>
+    <div><h5>Security</h5><div class="chips"><button class="chip">OAuth 2.0 / OIDC</button><button class="chip">IAM</button><button class="chip">Encryption</button></div></div>
+    <div><h5>AI engineering</h5><div class="chips"><button class="chip">Claude API</button><button class="chip">Claude Code</button></div></div>
+  </div>
+</section>
+
+<section id="education" class="edu">
+  <h2>Education &amp; certifications</h2>
+  <ul class="searchable-list">
+    <li><b>B.A., Computer Science, Philosophy and Psychology</b> — University of Minnesota, summa cum laude</li>
+    <li>AWS Certified Solutions Architect (Associate) · TOGAF · PMP · CSM · Azure Fundamentals</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Vincent Rosso · Orange County, CA · <a href="mailto:vincentrosso@gmail.com">vincentrosso@gmail.com</a> <span class="noprint">· Built by hand, no framework. Press <kbd>/</kbd> to search.</span></div>
+</footer>
+
+<script>
+(() => {
+  const q = document.getElementById('q'), count = document.getElementById('count'), empty = document.getElementById('empty');
+  const jobs = [...document.querySelectorAll('.job')], projs = [...document.querySelectorAll('.proj')];
+  const chips = [...document.querySelectorAll('.chip')];
+  // keep original HTML so highlights can be undone
+  const hlTargets = [...document.querySelectorAll('.job li, .job h3, .job .org, .proj p, .proj h4, .summary p, .edu li')];
+  hlTargets.forEach(el => el.dataset.orig = el.innerHTML);
+  // synonyms so "aws" finds Lambda etc.
+  const SYN = {
+    aws:['aws','lambda','dynamodb','aurora','fargate','ecs','elasticache','api gateway','us-west-2','aws batch'],
+    'data warehouse':['warehouse','snowflake','etl','dimensional','nova'],
+    leadership:['led','lead','managed','grew','director','cto','managing partner','team','executive'],
+    migration:['migrat','move','moved','lift-and-shift','relocat','re-platform','cut-over'],
+    ai:['ai ','claude','co-pilot'],
+    'c#':['c#','asp.net','.net','wcf'],
+    '.net':['.net','asp.net','c#','wcf'],
+    typescript:['typescript','nestjs','next.js','react','node.js'],
+    python:['python','django','airflow','spark'],
+  };
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const terms = s => { const k=s.trim().toLowerCase(); if(!k) return []; return SYN[k] || k.split(/\s+/).filter(Boolean); };
+  function highlight(el, re){ el.innerHTML = el.dataset.orig; if(!re) return;
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const nodes=[]; while(walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(n => { if(!re.test(n.nodeValue)) return; re.lastIndex=0;
+      const span=document.createElement('span'); span.innerHTML=n.nodeValue.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(re,'<mark>$&</mark>'); n.replaceWith(span); });
+  }
+  function run(){
+    const t = terms(q.value), re = t.length ? new RegExp(t.map(esc).join('|'),'gi') : null;
+    const has = txt => !re || (re.lastIndex=0, re.test(txt));
+    let hits = 0;
+    hlTargets.forEach(el => highlight(el, re));
+    jobs.forEach(j => {
+      const head = j.querySelector('.head').textContent + j.querySelector('.org').textContent;
+      const tagTxt = [...j.querySelectorAll('.tag')].map(x=>x.textContent).join(' ');
+      const lis = [...j.querySelectorAll('li')];
+      let any = false;
+      lis.forEach(li => { const m = has(li.textContent); li.classList.toggle('hidden', re && !m && !has(head)); if(m && re){any=true;hits++;} });
+      if (re && !any && (has(head)||has(tagTxt))) { lis.forEach(li=>li.classList.remove('hidden')); any = true; hits++; }
+      j.classList.toggle('hidden', re && !any);
+    });
+    projs.forEach(p => { const m = has(p.textContent); p.classList.toggle('hidden', re && !m); if(re && m) hits++; });
+    chips.forEach(c => c.classList.toggle('on', re && has(c.textContent)));
+    document.querySelectorAll('#quick button').forEach(b => b.classList.toggle('on', b.textContent.toLowerCase() === q.value.trim().toLowerCase()));
+    empty.style.display = re && !hits ? 'block' : 'none';
+    count.innerHTML = re ? `${hits} match${hits===1?'':'es'}` : '<kbd>/</kbd> to search';
+    const u = new URL(location); re ? u.searchParams.set('q', q.value) : u.searchParams.delete('q'); history.replaceState(null,'',u);
+  }
+  const setQ = v => { q.value = (q.value.toLowerCase()===v.toLowerCase()) ? '' : v; run(); document.getElementById('experience').scrollIntoView({behavior:'smooth'}); };
+  q.addEventListener('input', run);
+  document.querySelectorAll('#quick button, .tag, .chip').forEach(b => b.addEventListener('click', () => setQ(b.textContent)));
+  addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    if (e.key === 'Escape') { q.value=''; run(); q.blur(); }
+  });
+  const init = new URLSearchParams(location.search).get('q'); if (init) { q.value = init; run(); }
+})();
+</script>
+</body>
+</html>
