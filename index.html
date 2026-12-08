@@ -72,6 +72,31 @@ h1{font:600 clamp(44px,7vw,76px)/1.02 var(--serif);margin:10px 0 14px;letter-spa
 :target,section,.job{scroll-margin-top:150px}
 @media(max-width:700px){.nav{display:none}.iconbtn{display:none}.sb .count{min-width:0}}
 header.hero{padding-top:48px}
+.herogrid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.photo{margin:0;text-align:center}
+.photo img{width:240px;height:290px;object-fit:cover;border-radius:22px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent);transform:rotate(2deg);transition:transform .3s}
+.photo img:hover{transform:rotate(0) scale(1.02)}
+.photo figcaption{font:12px var(--mono);color:var(--dim);margin-top:12px}
+@media(max-width:760px){.herogrid{grid-template-columns:1fr}.photo{order:-1;text-align:left}.photo img{width:140px;height:170px}}
+.avail{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);border-radius:999px;padding:5px 12px;margin-bottom:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 0 var(--accent2);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent2) 60%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.cases{display:grid;gap:12px}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 20px;transition:border-color .15s}
+.case[open],.case:hover{border-color:var(--accent)}
+.case summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:16px 0;flex-wrap:wrap}
+.case summary::-webkit-details-marker{display:none}
+.case summary::before{content:"+";font:600 18px var(--mono);color:var(--accent);margin-right:4px}
+.case[open] summary::before{content:"–"}
+.ct{font:600 19px var(--serif);flex:1}
+.cm{font:12px var(--mono);color:var(--dim)}
+.case dl{margin:0 0 18px;display:grid;grid-template-columns:110px 1fr;gap:8px 16px}
+.case dt{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);padding-top:3px}
+.case dd{margin:0}
+@media(max-width:600px){.case dl{grid-template-columns:1fr}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}.dot{animation:none}}
 section{padding:48px 0 8px}
 h2{font:600 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 22px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -89,7 +114,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .job .org{color:var(--accent2);font-weight:500;margin:2px 0 10px}
 .job ul{margin:0;padding-left:18px}
 .job li{margin:4px 0}
-.job li.hidden,.job.hidden,.proj.hidden,.chip.hidden{display:none}
+.job li.hidden,.job.hidden,.proj.hidden,.case.hidden,.chip.hidden{display:none}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
 .tag{font:11.5px var(--mono);padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--accent2) 12%,transparent);color:var(--accent2);cursor:pointer;border:none}
 .tag:hover{background:color-mix(in srgb,var(--accent2) 25%,transparent)}
@@ -118,7 +143,9 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
 /* print = clean one-column resume */
 @media print{
   :root{--bg:#fff;--panel:#fff;--ink:#000;--dim:#444;--accent:#000;--accent2:#000;--line:#ccc}
-  .searchbar,.hitlist,.contact .btn:not(.keep),.quick,footer .noprint,header.hero::before{display:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .btn,.btn.primary{background:none!important;color:#000!important;border:none!important;padding:0 14px 0 0!important}
+  .searchbar,.hitlist,.photo,.avail,#cases,.contact .btn:not(.keep),.quick,footer .noprint,header.hero::before{display:none!important}
   header.hero{padding:0 0 10px}
   h1{font-size:30px;margin:0}
   .tagline{font-size:13px;margin:0 0 6px}
@@ -138,6 +165,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
   a{color:#000;text-decoration:none}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vincent Rosso","jobTitle":"CTO & Cloud/Data Architect","address":{"@type":"PostalAddress","addressLocality":"Yorba Linda","addressRegion":"CA"},"email":"mailto:vincentrosso@gmail.com","url":"https://vincentrosso.github.io/resume/","sameAs":["https://www.linkedin.com/in/vfrosso/"],"alumniOf":"University of Minnesota","knowsAbout":["AWS","Terraform","Data warehousing","Snowflake","TypeScript","Python","C#","Cloud migration"]}</script>
+<meta property="og:image" content="https://vincentrosso.github.io/resume/vincent.jpg">
 </head>
 <body>
 
@@ -153,7 +182,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
       <div class="quick" id="quick">
         <button>AWS</button><button>Terraform</button><button>Data warehouse</button><button>TypeScript</button><button>Python</button><button>C#</button><button>Migration</button><button>Leadership</button><button>AI</button>
       </div>
-      <nav class="nav"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a></nav>
+      <nav class="nav"><a href="#experience">Experience</a><a href="#cases">Cases</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a></nav>
     </div>
     <div class="hitlist" id="hitlist"></div>
   </div>
@@ -161,18 +190,23 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
 
 <header class="hero" id="top">
   <div class="wrap">
+    <div class="herogrid"><div>
+    <div class="avail"><span class="dot"></span>Available now · contract or full-time</div>
     <div class="kicker">Cloud &amp; Data Architect · CTO · Orange County, CA</div>
     <h1>Vincent Rosso</h1>
     <p class="tagline">Twenty-plus years of shipping production software, <b>from the code to the cloud bill</b>. I move platforms to AWS, build data warehouses that cover the whole country, and lead the teams that run them.</p>
     <div class="contact">
       <a class="btn primary keep" href="mailto:vincentrosso@gmail.com">vincentrosso@gmail.com</a>
       <a class="btn keep" href="https://www.linkedin.com/in/vfrosso/" target="_blank" rel="noopener">linkedin.com/in/vfrosso</a>
-      <a class="btn" href="#" onclick="window.print();return false">Print / save as PDF</a>
+      <a class="btn" href="resume.pdf" download>Download PDF</a>
+    </div>
+    </div>
+    <figure class="photo"><img src="vincent.jpg" alt="Vincent Rosso" width="240" height="290"><figcaption>Yorba Linda, CA · 20+ yrs</figcaption></figure>
     </div>
     <div class="stats">
-      <div class="stat"><div class="n">20+</div><div class="l">years building and running production software</div></div>
-      <div class="stat"><div class="n">3,000+</div><div class="l">U.S. counties in the NOVA property data warehouse</div></div>
-      <div class="stat"><div class="n">$7M</div><div class="l">exit: Nazca Solutions, acquired by First American</div></div>
+      <div class="stat"><div class="n" data-to="20" data-suf="+">20+</div><div class="l">years building and running production software</div></div>
+      <div class="stat"><div class="n" data-to="3000" data-suf="+" data-comma="1">3,000+</div><div class="l">U.S. counties in the NOVA property data warehouse</div></div>
+      <div class="stat"><div class="n" data-to="7" data-pre="$" data-suf="M">$7M</div><div class="l">exit: Nazca Solutions, acquired by First American</div></div>
       <div class="stat"><div class="n">3 → 18</div><div class="l">engineers grown at Vanguard Data Solutions</div></div>
     </div>
   </div>
@@ -267,6 +301,28 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
   <div class="empty" id="empty">Nothing matches. Try a broader word, or press Esc.</div>
 </section>
 
+<section id="cases">
+  <h2>Case studies <span style="text-transform:none;letter-spacing:0;font-weight:400">· click to open</span></h2>
+  <div class="cases">
+    <details class="case searchable" open><summary><span class="ct">Moving a live messaging platform from Korea to AWS</span><span class="cm">NIT America · 2026</span></summary>
+      <dl><dt>Problem</dt><dd>A carrier business-messaging company ran 16 production services in an on-premise data center in Korea (ap-northeast-2). It needed them in the U.S., on AWS, without dropping messages.</dd>
+      <dt>What I did</dt><dd>Planned a 5-phase, 16–22 week migration to us-west-2 with rollback checkpoints and rehearsed cut-overs. Moved MySQL to Aurora with DMS, Redis to ElastiCache, batch jobs to AWS Batch, and 5 message servers to ECS Fargate, all in Terraform. Added GitHub Actions gates with cross-service integration and load tests.</dd>
+      <dt>Result</dt><dd>A U.S.-hosted, infrastructure-as-code platform and a path to decommission the IDC. On the side, an AI co-pilot on the Claude API that drafts carrier campaign registrations.</dd></dl></details>
+    <details class="case searchable"><summary><span class="ct">A national property data warehouse</span><span class="cm">First American DataTree · NOVA</span></summary>
+      <dl><dt>Problem</dt><dd>DataTree needed one warehouse of land records, tax, geospatial and foreclosure data for non-title products across the whole country.</dd>
+      <dt>What I did</dt><dd>Technical lead and project manager. Dimensional (Kimball) design, data delivery services, automated QA on incoming and outgoing data, and a batch system for high-volume jobs and analytics.</dd>
+      <dt>Result</dt><dd>Coverage of 3,000+ U.S. counties in a single warehouse.</dd></dl></details>
+    <details class="case searchable"><summary><span class="ct">Building, scaling and selling data companies</span><span class="cm">Nazca Solutions · Vanguard Data Solutions</span></summary>
+      <dl><dt>Problem</dt><dd>Property reports had to be assembled in real time from county sources that were never built to be read by machines.</dd>
+      <dt>What I did</dt><dd>Lead architect of the Nazca Virtual Title Plant (ASP.NET, SQL Server, 30+ services). Later co-founded Vanguard Data Solutions as CTO: a Django/PostgreSQL work portal, a REST data pipeline with Spark, and a 10–25 node scraping grid.</dd>
+      <dt>Result</dt><dd>Nazca was acquired by First American for $7M. At Vanguard, I grew engineering from 3 to 18 and moved releases from monthly to biweekly.</dd></dl></details>
+    <details class="case searchable"><summary><span class="ct">Cutting warehouse processing time 95%</span><span class="cm">Red Shed · via Data for America</span></summary>
+      <dl><dt>Problem</dt><dd>Slow, fragile batch processing held up reporting.</dd>
+      <dt>What I did</dt><dd>Rebuilt the warehouse on Snowflake with Airflow orchestration.</dd>
+      <dt>Result</dt><dd>Processing time down 95%.</dd></dl></details>
+  </div>
+</section>
+
 <section id="projects">
   <h2>Selected projects</h2>
   <div class="projects">
@@ -308,10 +364,10 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
 <script>
 (() => {
   const q = document.getElementById('q'), count = document.getElementById('count'), empty = document.getElementById('empty');
-  const jobs = [...document.querySelectorAll('.job')], projs = [...document.querySelectorAll('.proj')];
+  const jobs = [...document.querySelectorAll('.job')], projs = [...document.querySelectorAll('.proj, .case')];
   const chips = [...document.querySelectorAll('.chip')];
   // keep original HTML so highlights can be undone
-  const hlTargets = [...document.querySelectorAll('.job li, .job h3, .job .org, .proj p, .proj h4, .summary p, .edu li')];
+  const hlTargets = [...document.querySelectorAll('.job li, .job h3, .job .org, .proj p, .proj h4, .case .ct, .case dd, .summary p, .edu li')];
   hlTargets.forEach(el => el.dataset.orig = el.innerHTML);
   // synonyms so "aws" finds Lambda etc.
   const SYN = {
@@ -368,7 +424,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
     const items=[];
     jobs.filter(j=>!j.classList.contains('hidden')).forEach((j,i)=>{ if(!j.id) j.id='job-'+jobs.indexOf(j);
       const n=j.querySelectorAll('li mark').length; items.push(`<a href="#${j.id}">${j.querySelector('.org').dataset.orig.split(' ·')[0].replace(/<[^>]+>/g,'')} <b>${n||''}</b></a>`); });
-    projs.filter(p=>!p.classList.contains('hidden')).forEach(p=>{ if(!p.id) p.id='proj-'+projs.indexOf(p); items.push(`<a href="#${p.id}">${p.querySelector('h4').dataset.orig.replace(/<[^>]+>/g,'')}</a>`); });
+    projs.filter(p=>!p.classList.contains('hidden')).forEach(p=>{ if(!p.id) p.id='proj-'+projs.indexOf(p); items.push(`<a href="#${p.id}">${p.querySelector('h4,.ct').dataset.orig.replace(/<[^>]+>/g,'')}</a>`); });
     hitlist.innerHTML = items.length ? 'Found in: '+items.join('') : '';
     hitlist.classList.toggle('show', items.length>0);
   }
@@ -383,6 +439,19 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
   // rotating placeholder examples
   const ex=['AWS','Snowflake','Terraform','team lead','data warehouse','TypeScript','migration','Claude'];
   let k=0; setInterval(()=>{ if(!q.value && document.activeElement!==q){ q.placeholder='Search the résumé: try “'+ex[k++%ex.length]+'”'; } },2200);
+
+  // count-up stats
+  const fmt=(n,c)=>c?n.toLocaleString('en-US'):String(n);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target);
+    const el=e.target, to=+el.dataset.to, pre=el.dataset.pre||'', suf=el.dataset.suf||'', c=el.dataset.comma; const t0=performance.now();
+    const step=t=>{const k=Math.min(1,(t-t0)/1100), v=Math.round(to*(1-Math.pow(1-k,3))); el.textContent=pre+fmt(v,c)+suf; if(k<1) requestAnimationFrame(step);}; requestAnimationFrame(step);
+  }),{threshold:.4});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-to]').forEach(el=>io.observe(el));
+  // reveal on scroll
+  const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target);}}),{threshold:.08});
+  document.querySelectorAll('.job, .case, .proj, .skillgroups > div').forEach(el=>{el.classList.add('reveal');rv.observe(el);});
+  // searching opens matching case studies
+  q.addEventListener('input',()=>{ const v=q.value.trim(); document.querySelectorAll('.case').forEach(c=>{ if(v) c.open = !!c.querySelector('mark'); }); });
   const init = new URLSearchParams(location.search).get('q'); if (init) { q.value = init; run(); }
 })();
 </script>
