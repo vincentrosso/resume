@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Job hunt — to do</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--panel:#131a24;--line:#243042;--ink:#e6edf3;--dim:#8b98a9;--accent:#f5a524;--ok:#4fd1c5;--hot:#ff6b6b}
+@media (prefers-color-scheme: light){:root{--bg:#faf8f3;--panel:#fff;--line:#e3ddd0;--ink:#1a1f29;--dim:#5d6675;--accent:#b5650d;--ok:#0f766e;--hot:#c0392b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Inter',system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+h1{font:600 40px/1.1 'Fraunces',serif;margin:0 0 4px}
+.sub{color:var(--dim);font:13px 'JetBrains Mono',monospace;margin-bottom:18px}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar input{flex:1;min-width:200px;font:15px 'JetBrains Mono',monospace;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.prog{font:13px 'JetBrains Mono',monospace;color:var(--dim)}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden;width:140px}
+.meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.bar label{font:13px 'JetBrains Mono',monospace;color:var(--dim);cursor:pointer}
+h2{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:30px 0 10px;display:flex;gap:10px;align-items:center}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h2 .n{color:var(--dim)}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.item input{margin-top:3px;width:18px;height:18px;accent-color:var(--ok);flex:none;cursor:pointer}
+.item .t{font-weight:600}
+.item .d{color:var(--dim);font-size:13.5px}
+.item a{color:var(--ok)}
+.item.done{opacity:.45}.item.done .t{text-decoration:line-through}
+.pill{font:11px 'JetBrains Mono',monospace;padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim);margin-left:6px;white-space:nowrap}
+.pill.hot{color:var(--hot);border-color:var(--hot)}
+.pill.pay{color:var(--ok);border-color:var(--ok)}
+.hidden{display:none}
+body.hide-done .item.done{display:none}
+.note{color:var(--dim);font-size:13px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Job hunt: to do</h1>
+  <div class="sub">Updated 2026-12-07 · goal: contract work, fast · $65/hr+ OK · onsite fine · <a href="../" style="color:inherit">résumé</a></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Filter… (AWS, Irvine, waiting)">
+    <div class="meter"><i id="m"></i></div><span class="prog" id="p"></span>
+    <label><input type="checkbox" id="hd"> hide done</label>
+  </div>
+
+  <h2>Apply now (fast contracts) <span class="n"></span></h2>
+  <div class="item" data-id="a-delta"><input type="checkbox"><div><div class="t">Senior AWS Data Engineer — Delta Computer Consulting <span class="pill pay">$81–88/hr</span><span class="pill hot">best pay</span></div><div class="d">Torrance, hybrid · LinkedIn Easy Apply · resume: Senior Data (AWS) Engineer · <a href="https://www.linkedin.com/jobs/search/?keywords=Senior%20AWS%20Data%20Engineer%20Delta%20Computer%20Consulting&f_AL=true" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="a-quoris"><input type="checkbox"><div><div class="t">Enterprise IT Architect — Quoris</div><div class="d">LA, hybrid · LinkedIn Easy Apply · resume: Senior Enterprise Architect · <a href="https://www.linkedin.com/jobs/view/4499279841/" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="a-progcom"><input type="checkbox"><div><div class="t">Solutions Architect — Programming.com <span class="pill hot">posted today</span></div><div class="d">Irvine, onsite · LinkedIn Easy Apply · resume: Senior Enterprise Architect · <a href="https://www.linkedin.com/jobs/search/?keywords=Solutions%20Architect%20Programming.com&location=Irvine&f_AL=true" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="a-aptonet"><input type="checkbox"><div><div class="t">Data Engineer Lead — Aptonet</div><div class="d">LA, onsite · LinkedIn Easy Apply · resume: Senior Data (AWS) Engineer · <a href="https://www.linkedin.com/jobs/search/?keywords=Data%20Engineer%20Lead%20Aptonet&f_AL=true" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="a-spar"><input type="checkbox"><div><div class="t">Enterprise Architect (Java/.NET, GenAI) — Spar Information Systems</div><div class="d">Aliso Viejo · Dice contract, posted today · <a href="https://www.dice.com/job-detail/e96493a8-dc47-4dbd-ab80-0335488bc831" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="a-activesoft"><input type="checkbox"><div><div class="t">Senior Technical Architect, Enterprise AI — Activesoft</div><div class="d">Los Alamitos, hybrid · Dice contract, posted today · <a href="https://www.dice.com/job-detail/cc9ffb9c-3f0b-4d8d-8ccb-7bfc6a01b518" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="a-adroit"><input type="checkbox"><div><div class="t">Senior Full Stack Architect (Java, AWS) — Adroit / Xforia</div><div class="d">Culver City, onsite · Dice or LinkedIn · <a href="https://www.dice.com/job-detail/9b250aa7-db8e-4b87-a3f4-8257e89e8e12" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="a-zip-irvine"><input type="checkbox"><div><div class="t">AWS Infra Architect, data-center exit + migration <span class="pill pay">$69–91/hr</span></div><div class="d">Irvine, onsite · it's the NIT story · <a href="https://www.ziprecruiter.com/Jobs/Aws/-in-Irvine,CA" target="_blank">ZipRecruiter search</a></div></div></div>
+  <div class="item" data-id="a-zip-la"><input type="checkbox"><div><div class="t">AWS Cloud Architect, 18-mo contract-to-hire <span class="pill pay">$70–91/hr</span></div><div class="d">LA, onsite · <a href="https://www.ziprecruiter.com/Jobs/Cloud-Architect-Contract/--in-California" target="_blank">ZipRecruiter search</a></div></div></div>
+  <div class="item" data-id="a-capgroup"><input type="checkbox"><div><div class="t">Architect Lead, AI &amp; Agentic Systems — Capital Group</div><div class="d">LA · probably full-time · Carla (Beacon Hill) floated Capital Group before: ask her first · <a href="https://www.dice.com/job-detail/d2a868d3-6350-433c-8461-4da7c2d1f148" target="_blank">open</a></div></div></div>
+
+  <h2>Waiting on replies (sent 12-07) <span class="n"></span></h2>
+  <div class="item" data-id="w-sandy"><input type="checkbox"><div><div class="t">Sandy — TEKsystems · AWS architect for VectorUSA <span class="pill hot">warm intro</span></div><div class="d">Torrance onsite, M–F 7–4 · asked rate + call · via Austin / Jaime Tagle</div></div></div>
+  <div class="item" data-id="w-mohan"><input type="checkbox"><div><div class="t">Mohan — Winmax · Lead Software Engineer</div><div class="d">LA hybrid, 6+ month contract · asked rate</div></div></div>
+  <div class="item" data-id="w-muskan"><input type="checkbox"><div><div class="t">Muskan — via Dice · Lead Data Modeler</div><div class="d">Remote W2 contract-to-hire · flagged the BigQuery gap</div></div></div>
+  <div class="item" data-id="w-colette"><input type="checkbox"><div><div class="t">Colette — CyberCoders · C#.NET Software Engineer</div><div class="d">Irvine · asked range / lead level</div></div></div>
+  <div class="item" data-id="w-ananth"><input type="checkbox"><div><div class="t">Ananth — AWS · referral for Principal SA (AWSI-MEGS)</div><div class="d">LinkedIn DM · Irvine</div></div></div>
+  <div class="item" data-id="w-long"><input type="checkbox"><div><div class="t">Long — AWS Field CTO · chat / referral, same role</div><div class="d">LinkedIn DM</div></div></div>
+  <div class="item" data-id="w-loc"><input type="checkbox"><div><div class="t">Loc — Activision exec recruiting · Senior Lead Architect R027666</div><div class="d">LinkedIn DM · Santa Monica onsite</div></div></div>
+
+  <h2>Applied <span class="n"></span></h2>
+  <div class="item done" data-id="d-edm" data-fixed="1"><input type="checkbox" checked><div><div class="t">Enterprise Data Management Architect — Global Applications Solution</div><div class="d">Irvine hybrid contract · LinkedIn Easy Apply · 12-07</div></div></div>
+
+  <h2>Follow up / nudge <span class="n"></span></h2>
+  <div class="item" data-id="f-austin"><input type="checkbox"><div><div class="t">Thank Austin (TEKsystems) for the Sandy intro</div><div class="d">keep the Jaime Tagle thread warm</div></div></div>
+  <div class="item" data-id="f-felix"><input type="checkbox"><div><div class="t">Felix's network not yet contacted: Cheryl (Trace3), Stephanie, Anthony (Beacon Hill)</div><div class="d">Cheryl said apply via trace3.com/careers and tell her the role</div></div></div>
+  <div class="item" data-id="f-nov14"><input type="checkbox"><div><div class="t">Nudge the 11-14 batch (3+ weeks quiet)</div><div class="d">Rachel (CTO, OC IoT) · Isabela (Costa Mesa) · Gopal (Russell Tobin) · Guru (Winmax) · Mirza (Clevanoo, $70–80/hr) · Malathi (Fisec) · Luke + Carla (Beacon Hill) · Kayla (Insight Global) · Dylan (Linkosys) · Adam (Experis)</div></div></div>
+  <div class="item" data-id="f-hydra"><input type="checkbox"><div><div class="t">Answer the Hydrafacial Senior Data Architect invite</div><div class="d">Long Beach · inside Indeed</div></div></div>
+  <div class="item" data-id="f-otw"><input type="checkbox"><div><div class="t">LinkedIn Open to Work: add architect / engineer titles, keep Contract on</div><div class="d">so recruiter contract searches match</div></div></div>
+  <div class="item" data-id="f-dice"><input type="checkbox"><div><div class="t">Dice: saved search "AWS architect" + "data architect", contract, 25 mi of Irvine, daily email</div><div class="d">best board for fast contract work</div></div></div>
+
+  <h2>Full-time pipeline (slower) <span class="n"></span></h2>
+  <div class="item" data-id="t-pwc"><input type="checkbox"><div><div class="t">PwC — Engineering Director, AWS</div><div class="d">Irvine / LA · tailor resume · <a href="https://www.linkedin.com/jobs/view/4481231862/" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="t-e360"><input type="checkbox"><div><div class="t">e360 — Principal Solutions Architect, AI/Apps/DevOps <span class="pill pay">$200K+bonus</span></div><div class="d">Irvine, SoCal only · Joel Neubeck is 2nd-degree · <a href="https://www.linkedin.com/jobs/view/4488539530/" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="t-aws"><input type="checkbox"><div><div class="t">AWS — Principal SA, AWSI-MEGS</div><div class="d">Irvine · wait for Ananth / Long referral, then apply · <a href="https://www.linkedin.com/jobs/view/4488462587/" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="t-rh1"><input type="checkbox"><div><div class="t">Robert Half — Hands-On Director of Data &amp; Software Eng <span class="pill pay">$180–205K</span></div><div class="d">OC hybrid · message the recruiter on the posting · <a href="https://www.linkedin.com/jobs/view/4497585320/" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="t-rh2"><input type="checkbox"><div><div class="t">Robert Half — Applications Architect <span class="pill pay">$175–200K</span></div><div class="d">LA · <a href="https://www.linkedin.com/jobs/view/4498913316/" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="t-activision"><input type="checkbox"><div><div class="t">Activision — Senior Lead Architect (Backend, MarTech) <span class="pill pay">$146–270K</span></div><div class="d">Santa Monica 4 days · waiting on Loc · <a href="https://www.linkedin.com/jobs/view/4471772735/" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="t-3cloud"><input type="checkbox"><div><div class="t">3Cloud — Field CTO</div><div class="d">remote · Azure-heavy, weaker fit · <a href="https://www.linkedin.com/jobs/view/4474560690/" target="_blank">open</a></div></div></div>
+  <div class="item" data-id="t-pariveda"><input type="checkbox"><div><div class="t">Pariveda — VP, Consulting <span class="pill pay">$321–344K</span></div><div class="d">El Segundo · <a href="https://www.linkedin.com/jobs/view/4482346041/" target="_blank">open</a></div></div></div>
+
+  <p class="note">Checkboxes are saved in this browser only. Unlisted page (noindex), but the URL is public, so there are no emails or phone numbers on it.</p>
+</div>
+<script>
+const KEY='jobhunt-todo-v1', st=JSON.parse(localStorage.getItem(KEY)||'{}');
+const items=[...document.querySelectorAll('.item')];
+items.forEach(it=>{const cb=it.querySelector('input'),id=it.dataset.id;
+  if(id in st) cb.checked=st[id];
+  it.classList.toggle('done',cb.checked);
+  cb.addEventListener('change',()=>{st[id]=cb.checked;localStorage.setItem(KEY,JSON.stringify(st));it.classList.toggle('done',cb.checked);upd();});
+});
+function upd(){const d=items.filter(i=>i.querySelector('input').checked).length;
+  document.getElementById('p').textContent=d+' / '+items.length+' done';
+  document.getElementById('m').style.width=(100*d/items.length)+'%';
+  document.querySelectorAll('h2').forEach(h=>{let n=h.nextElementSibling,t=0,c=0;while(n&&n.classList.contains('item')){if(!n.classList.contains('hidden')){t++;if(n.querySelector('input').checked)c++;}n=n.nextElementSibling;}h.querySelector('.n').textContent=c+'/'+t;});}
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const v=q.value.toLowerCase().trim();items.forEach(i=>i.classList.toggle('hidden',v&&!i.innerText.toLowerCase().includes(v)));upd();});
+const hd=document.getElementById('hd');hd.checked=localStorage.getItem(KEY+'-hd')==='1';document.body.classList.toggle('hide-done',hd.checked);
+hd.addEventListener('change',()=>{localStorage.setItem(KEY+'-hd',hd.checked?'1':'0');document.body.classList.toggle('hide-done',hd.checked);});
+upd();
+</script>
+</body>
+</html>
