@@ -56,6 +56,22 @@ h1{font:600 clamp(44px,7vw,76px)/1.02 var(--serif);margin:10px 0 14px;letter-spa
 .quick button{font:12px var(--mono);padding:4px 10px;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--dim);cursor:pointer}
 .quick button:hover,.quick button.on{color:var(--accent);border-color:var(--accent);border-style:solid}
 
+.brand{font:600 18px var(--serif);color:#111;background:var(--accent);border-radius:9px;width:42px;height:42px;display:grid;place-items:center;text-decoration:none;flex:none}
+.iconbtn{font:13px var(--mono);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--dim);cursor:pointer;white-space:nowrap}
+.iconbtn:hover{color:var(--accent);border-color:var(--accent)}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.row2 .quick{margin:0}
+.nav{display:flex;gap:16px}
+.nav a{font:13px var(--mono);color:var(--dim);text-decoration:none}
+.nav a:hover{color:var(--accent)}
+.hitlist{display:none;flex-wrap:wrap;gap:6px;margin-top:10px;font:12.5px var(--mono);color:var(--dim)}
+.hitlist.show{display:flex}
+.hitlist a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--panel)}
+.hitlist a:hover{border-color:var(--accent);color:var(--accent)}
+.hitlist a b{color:var(--accent)}
+:target,section,.job{scroll-margin-top:150px}
+@media(max-width:700px){.nav{display:none}.iconbtn{display:none}.sb .count{min-width:0}}
+header.hero{padding-top:48px}
 section{padding:48px 0 8px}
 h2{font:600 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 22px;display:flex;align-items:center;gap:12px}
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -102,7 +118,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
 /* print = clean one-column resume */
 @media print{
   :root{--bg:#fff;--panel:#fff;--ink:#000;--dim:#444;--accent:#000;--accent2:#000;--line:#ccc}
-  .searchbar,.contact .btn:not(.keep),.quick,footer .noprint,header.hero::before{display:none!important}
+  .searchbar,.hitlist,.contact .btn:not(.keep),.quick,footer .noprint,header.hero::before{display:none!important}
   header.hero{padding:0 0 10px}
   h1{font-size:30px;margin:0}
   .tagline{font-size:13px;margin:0 0 6px}
@@ -125,7 +141,25 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
 </head>
 <body>
 
-<header class="hero">
+<div class="searchbar">
+  <div class="wrap">
+    <div class="sb">
+      <a class="brand" href="#top" title="Back to top">VR</a>
+      <input id="q" type="search" placeholder="Search the résumé…" autocomplete="off" aria-label="Search the résumé">
+      <span class="count" id="count"><kbd>/</kbd> to search</span>
+      <button class="iconbtn" id="share" title="Copy a link to this search">Copy link</button>
+    </div>
+    <div class="row2">
+      <div class="quick" id="quick">
+        <button>AWS</button><button>Terraform</button><button>Data warehouse</button><button>TypeScript</button><button>Python</button><button>C#</button><button>Migration</button><button>Leadership</button><button>AI</button>
+      </div>
+      <nav class="nav"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a></nav>
+    </div>
+    <div class="hitlist" id="hitlist"></div>
+  </div>
+</div>
+
+<header class="hero" id="top">
   <div class="wrap">
     <div class="kicker">Cloud &amp; Data Architect · CTO · Orange County, CA</div>
     <h1>Vincent Rosso</h1>
@@ -143,18 +177,6 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
     </div>
   </div>
 </header>
-
-<div class="searchbar">
-  <div class="wrap">
-    <div class="sb">
-      <input id="q" type="search" placeholder="Search the résumé: AWS, Terraform, Snowflake, team lead…" autocomplete="off" aria-label="Search">
-      <span class="count" id="count"><kbd>/</kbd> to search</span>
-    </div>
-    <div class="quick" id="quick">
-      <button>AWS</button><button>Terraform</button><button>Data warehouse</button><button>TypeScript</button><button>Python</button><button>C#</button><button>Migration</button><button>Leadership</button><button>AI</button>
-    </div>
-  </div>
-</div>
 
 <main class="wrap">
 
@@ -310,7 +332,8 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
     nodes.forEach(n => { if(!re.test(n.nodeValue)) return; re.lastIndex=0;
       const span=document.createElement('span'); span.innerHTML=n.nodeValue.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(re,'<mark>$&</mark>'); n.replaceWith(span); });
   }
-  function run(){
+  let run;
+  run = function(){
     const t = terms(q.value), re = t.length ? new RegExp(t.map(esc).join('|'),'gi') : null;
     const has = txt => !re || (re.lastIndex=0, re.test(txt));
     let hits = 0;
@@ -332,12 +355,34 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
     const u = new URL(location); re ? u.searchParams.set('q', q.value) : u.searchParams.delete('q'); history.replaceState(null,'',u);
   }
   const setQ = v => { q.value = (q.value.toLowerCase()===v.toLowerCase()) ? '' : v; run(); document.getElementById('experience').scrollIntoView({behavior:'smooth'}); };
-  q.addEventListener('input', run);
   document.querySelectorAll('#quick button, .tag, .chip').forEach(b => b.addEventListener('click', () => setQ(b.textContent)));
   addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
     if (e.key === 'Escape') { q.value=''; run(); q.blur(); }
   });
+
+  // which jobs/projects matched, as jump links
+  const hitlist = document.getElementById('hitlist');
+  function listHits(re){
+    if(!re){hitlist.classList.remove('show');hitlist.innerHTML='';return;}
+    const items=[];
+    jobs.filter(j=>!j.classList.contains('hidden')).forEach((j,i)=>{ if(!j.id) j.id='job-'+jobs.indexOf(j);
+      const n=j.querySelectorAll('li mark').length; items.push(`<a href="#${j.id}">${j.querySelector('.org').dataset.orig.split(' ·')[0].replace(/<[^>]+>/g,'')} <b>${n||''}</b></a>`); });
+    projs.filter(p=>!p.classList.contains('hidden')).forEach(p=>{ if(!p.id) p.id='proj-'+projs.indexOf(p); items.push(`<a href="#${p.id}">${p.querySelector('h4').dataset.orig.replace(/<[^>]+>/g,'')}</a>`); });
+    hitlist.innerHTML = items.length ? 'Found in: '+items.join('') : '';
+    hitlist.classList.toggle('show', items.length>0);
+  }
+  const _run = run;
+  run = function(){ _run(); const t=terms(q.value); listHits(t.length?1:null); };
+  q.addEventListener('input', run);
+  q.addEventListener('keydown', e => { if(e.key==='Enter'){ const m=document.querySelector('main mark'); if(m) m.scrollIntoView({behavior:'smooth',block:'center'}); } });
+  document.getElementById('share').addEventListener('click', async e => {
+    try{ await navigator.clipboard.writeText(location.href); e.target.textContent='Copied'; }catch(_){ e.target.textContent='Copy failed'; }
+    setTimeout(()=>e.target.textContent='Copy link',1500);
+  });
+  // rotating placeholder examples
+  const ex=['AWS','Snowflake','Terraform','team lead','data warehouse','TypeScript','migration','Claude'];
+  let k=0; setInterval(()=>{ if(!q.value && document.activeElement!==q){ q.placeholder='Search the résumé: try “'+ex[k++%ex.length]+'”'; } },2200);
   const init = new URLSearchParams(location.search).get('q'); if (init) { q.value = init; run(); }
 })();
 </script>
