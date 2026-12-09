@@ -164,6 +164,14 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
   .chip.hidden{display:inline!important}
   a{color:#000;text-decoration:none}
 }
+
+/* videos: a card shows only once its file exists in videos/ */
+#videos{display:none}
+#videos .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+#videos figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:none}
+#videos video{width:100%;display:block;aspect-ratio:9/16;max-height:460px;object-fit:cover;background:#000}
+#videos figcaption{padding:10px 14px;font-size:14px;color:var(--dim)}
+#videos figcaption b{color:var(--ink);display:block;font-weight:600}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Vincent Rosso","jobTitle":"CTO & Cloud/Data Architect","address":{"@type":"PostalAddress","addressLocality":"Yorba Linda","addressRegion":"CA"},"email":"mailto:vincentrosso@gmail.com","url":"https://vincentrosso.github.io/resume/","sameAs":["https://www.linkedin.com/in/vfrosso/"],"alumniOf":"University of Minnesota","knowsAbout":["AWS","Terraform","Data warehousing","Snowflake","TypeScript","Python","C#","Cloud migration"]}</script>
 <meta property="og:image" content="https://vincentrosso.github.io/resume/vincent.jpg">
@@ -217,6 +225,20 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 60px;colo
   <h2>Summary</h2>
   <p>Hands-on technology leader who still writes code. I've co-founded and sold a company, run engineering as CTO and managing partner, and served as principal architect inside a Fortune 500.</p>
   <p>Most recently, as CTO of NIT America, I planned and ran the move of an entire carrier-messaging platform from an on-premise data center to AWS, in Terraform, with rehearsed cut-overs.</p>
+</section>
+
+
+<section id="videos">
+  <h2>In 60 seconds <span style="text-transform:none;letter-spacing:0;font-weight:400">· short videos</span></h2>
+  <div class="vids">
+    <figure><video src="videos/intro.mp4" controls playsinline preload="metadata"></video><figcaption><b>Who I am</b>CTO, architect, still writes code</figcaption></figure>
+    <figure><video src="videos/migration.mp4" controls playsinline preload="metadata"></video><figcaption><b>Moving a data center to AWS</b>16 services, no drama</figcaption></figure>
+    <figure><video src="videos/ai.mp4" controls playsinline preload="metadata"></video><figcaption><b>How I use AI</b>Shipping with Claude, safely</figcaption></figure>
+  </div>
+  <script>
+    document.querySelectorAll('#videos video').forEach(v => v.addEventListener('loadedmetadata', () => {
+      v.closest('figure').style.display = 'block'; document.getElementById('videos').style.display = 'block'; }));
+  </script>
 </section>
 
 <section id="experience">
